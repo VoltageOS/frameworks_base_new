@@ -2304,6 +2304,8 @@ public class AudioService extends IAudioService.Stub
         sLifecycleLogger.enqueue(new EventLogger.StringEvent(
                 "onAudioServerDied() audioserver started"));
 
+        mAudioSystem.clearAudioProductStrategies();
+
         updateAudioHalPids();
 
         // indicate to audio HAL that we start the reconfiguration phase after a media
