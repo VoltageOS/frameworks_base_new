@@ -14869,6 +14869,38 @@ public final class Settings {
         @Readable
         public static final String HIDE_APPLIST = "hide_applist";
 
+        /** @hide */
+        @Protected(read = {KnownSystemPackage.SETTINGS, KnownSystemPackage.SYSTEM_UI},
+                readWrite = {KnownSystemPackage.SETTINGS, KnownSystemPackage.SYSTEM_UI})
+        public static final String TRACKER_SHIELD_ENABLED = "tracker_shield_enabled";
+
+        /** @hide */
+        @Protected(read = KnownSystemPackage.SETTINGS, readWrite = KnownSystemPackage.SETTINGS)
+        public static final String TRACKER_SHIELD_DEFAULT_PROFILE = "tracker_shield_default_profile";
+
+        /** @hide */
+        @Protected(read = {KnownSystemPackage.SETTINGS, KnownSystemPackage.SYSTEM_UI},
+                readWrite = {KnownSystemPackage.SETTINGS, KnownSystemPackage.SYSTEM_UI})
+        public static final String TRACKER_SHIELD_OBSERVE_ONLY = "tracker_shield_observe_only";
+
+        /**
+         * How long blocked hostnames are kept. Per-host observed detail is limited to 14 days
+         * by the history table, and per-day totals keep 90 days for the 7/30/90 windows.
+         * @hide
+         */
+        @Protected(read = KnownSystemPackage.SETTINGS, readWrite = KnownSystemPackage.SETTINGS)
+        public static final String TRACKER_SHIELD_RETENTION_DAYS = "tracker_shield_retention_days";
+
+        /** @hide */
+        @Protected(read = KnownSystemPackage.SETTINGS, readWrite = KnownSystemPackage.SETTINGS)
+        public static final String TRACKER_SHIELD_RECORD_ALL_DOMAINS =
+                "tracker_shield_record_all_domains";
+
+        /** @hide */
+        @Protected(read = KnownSystemPackage.SETTINGS, readWrite = KnownSystemPackage.SETTINGS)
+        public static final String TRACKER_SHIELD_EFFECTIVE_GENERATION =
+                "tracker_shield_effective_generation";
+
         /**
          * Whether to show or hide the arrow for back gesture
          * @hide

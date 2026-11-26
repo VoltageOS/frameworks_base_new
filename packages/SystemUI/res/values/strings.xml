@@ -5062,4 +5062,10 @@
     <!-- Accessibility label for the thumbs down button on attribution dialog. [CHAR_LIMIT=NONE] -->
     <string name="ace_attribution_thumbs_down_button_accessibility_description">Thumbs down feedback button</string>
 
+
+    <!-- Tracker shield quick settings tile -->
+    <string name="quick_settings_tracker_shield_label">Tracker Shield</string>
+    <string name="quick_settings_tracker_shield_blocking">Blocking trackers</string>
+    <string name="quick_settings_tracker_shield_observing">Observing only</string>
+    <string name="quick_settings_tracker_shield_not_applied">Not applied yet</string>
 </resources>

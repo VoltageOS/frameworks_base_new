@@ -7356,4 +7356,11 @@
     <string name="do_not_disturb_sync_notification_title">Do not disturb</string>
     <!-- Notification content for Do not disturb sync [CHAR LIMIT=NONE] -->
     <string name="do_not_disturb_sync_notification_content">Synced from your nearby device</string>
+    <!-- Notification channel name for App Watch [CHAR LIMIT=NONE] -->
+    <string name="app_watch_channel_name">App changes</string>
+    <!-- Notification title for an app whose declared components changed [CHAR LIMIT=NONE] -->
+    <string name="app_watch_notification_title"><xliff:g id="app" example="Maps">%1$s</xliff:g> changed</string>
+    <!-- Notification content for an app whose declared components changed [CHAR LIMIT=NONE] -->
+    <string name="app_watch_notification_text"><xliff:g id="count" example="3">%1$d</xliff:g> changes since the version this device recorded</string>
+
 </resources>

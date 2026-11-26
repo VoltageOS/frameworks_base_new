@@ -215,6 +215,8 @@ import com.android.server.musicrecognition.MusicRecognitionManagerService;
 import com.android.server.net.NetworkManagementService;
 import com.android.server.net.NetworkPolicyManagerService;
 import com.android.server.net.watchlist.NetworkWatchlistService;
+import com.android.server.appwatch.AppWatchService;
+import com.android.server.tracker.TrackerShieldService;
 import com.android.server.notification.NotificationManagerService;
 import com.android.server.oemlock.OemLockService;
 import com.android.server.om.OverlayManagerService;
@@ -2979,6 +2981,14 @@ public final class SystemServer implements Dumpable {
             t.traceEnd();
 
             mSystemServiceManager.startService(HideAppListService.class);
+
+            t.traceBegin("TrackerShieldService");
+            mSystemServiceManager.startService(TrackerShieldService.class);
+            t.traceEnd();
+
+            t.traceBegin("AppWatchService");
+            mSystemServiceManager.startService(AppWatchService.class);
+            t.traceEnd();
         }
 
         t.traceBegin("StartMediaProjectionManager");

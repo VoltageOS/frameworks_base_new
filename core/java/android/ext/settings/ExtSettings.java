@@ -36,6 +36,21 @@ public class ExtSettings {
     public static final BoolSetting SCREENSHOT_TIMESTAMP_EXIF = new BoolSetting(
             Setting.Scope.PER_USER, Settings.Secure.SCREENSHOT_TIMESTAMP_EXIF, false);
 
+    public static final BoolSetting TRACKER_SHIELD_ENABLED = new BoolSetting(
+            Setting.Scope.PER_USER, Settings.Secure.TRACKER_SHIELD_ENABLED, false);
+
+    public static final BoolSetting TRACKER_SHIELD_OBSERVE_ONLY = new BoolSetting(
+            Setting.Scope.PER_USER, Settings.Secure.TRACKER_SHIELD_OBSERVE_ONLY, true);
+
+    public static final BoolSetting TRACKER_SHIELD_RECORD_ALL_DOMAINS = new BoolSetting(
+            Setting.Scope.PER_USER, Settings.Secure.TRACKER_SHIELD_RECORD_ALL_DOMAINS, false);
+
+    public static final IntSetting TRACKER_SHIELD_DEFAULT_PROFILE = new IntSetting(
+            Setting.Scope.PER_USER, Settings.Secure.TRACKER_SHIELD_DEFAULT_PROFILE, 1);
+
+    public static final IntSetting TRACKER_SHIELD_RETENTION_DAYS = new IntSetting(
+            Setting.Scope.PER_USER, Settings.Secure.TRACKER_SHIELD_RETENTION_DAYS, 14);
+
     // The amount of time in milliseconds before a disconnected Wi-Fi adapter is turned off
     public static final IntSetting WIFI_AUTO_OFF = new IntSetting(
             Setting.Scope.GLOBAL, Settings.Global.WIFI_AUTO_OFF, 0 /* off by default */);
