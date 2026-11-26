@@ -79,4 +79,13 @@
     <!-- StatusBar burn-in protection -->
     <dimen name="horizontal_max_shift">4dp</dimen>
     <dimen name="vertical_max_shift">4dp</dimen>
+
+    <!-- Custom volume panel -->
+    <dimen name="volume_dialog_thin_bar_width">9.6dp</dimen>
+    <dimen name="volume_dialog_thin_bar_height">165dp</dimen>
+    <dimen name="volume_dialog_thin_bar_track_corner">12dp</dimen>
+    <dimen name="volume_dialog_thin_bar_inner_corner">2dp</dimen>
+    <dimen name="volume_dialog_thin_bar_handle_width">52dp</dimen>
+    <dimen name="volume_dialog_thin_bar_handle_height">4dp</dimen>
+    <dimen name="volume_dialog_thin_bar_handle_gap">6dp</dimen>
 </resources>

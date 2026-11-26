@@ -33,6 +33,7 @@ import com.android.systemui.volume.dialog.shared.model.VolumeDialogVisibilityMod
 import com.android.systemui.volume.dialog.shared.model.VolumeDialogVisibilityModel.Dismissed
 import com.android.systemui.volume.dialog.shared.model.VolumeDialogVisibilityModel.Invisible
 import com.android.systemui.volume.dialog.shared.model.VolumeDialogVisibilityModel.Visible
+import com.android.systemui.volume.dialog.thinbar.domain.VolumeDialogThinBarInteractor
 import com.android.systemui.volume.dialog.utils.VolumeTracer
 import javax.inject.Inject
 import kotlin.time.Duration
@@ -73,6 +74,7 @@ constructor(
     private val secureSettingsRepository: SecureSettingsRepository,
     private val shadeInteractor: ShadeInteractor,
     expandedAudioTileDetailsFeatureInteractor: ExpandedAudioTileDetailsFeatureInteractor,
+    private val thinBarInteractor: VolumeDialogThinBarInteractor,
 ) {
 
     /** @see computeTimeout */
@@ -163,6 +165,9 @@ constructor(
                 currentVisibility
             } else {
                 tracer.traceVisibilityStart(newVisibility)
+                if (newVisibility is Visible) {
+                    thinBarInteractor.onDialogVisible()
+                }
                 newVisibility
             }
         }
