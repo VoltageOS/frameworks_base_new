@@ -182,7 +182,7 @@ constructor(
             else -> {
                 val focusedDisplay = getFocusedDisplay()
                 Log.i(TAG, "Focused display ID is $focusedDisplay")
-                displayManager.getDisplay(focusedDisplay)
+                displayManager.getDisplay(focusedDisplay)?.takeIf { isScreenshotCapableDisplay(it) }
                     ?: displayManager.getDisplay(Display.DEFAULT_DISPLAY)
                     ?: error("Can't find default display")
             }
@@ -211,6 +211,18 @@ constructor(
 
     private suspend fun getFocusedDisplay() =
         withContext(backgroundDispatcher) { screenshotProxy.getFocusedDisplay() }
+
+    /**
+     * The focus tracker can report a virtual display (e.g. the freeform display) that has no
+     * content, which produces blank screenshots. Only trust the default display or a real
+     * internal/external display; anything else falls back to the default display.
+     */
+    private fun isScreenshotCapableDisplay(display: Display): Boolean {
+        if (display.displayId == Display.DEFAULT_DISPLAY) return true
+        val realType = display.type == Display.TYPE_INTERNAL || display.type == Display.TYPE_EXTERNAL
+        val freeform = display.name?.contains("freeform", ignoreCase = true) == true
+        return realType && !freeform
+    }
 
     private fun getNotificationController(id: Int): ScreenshotNotificationsController {
         return notificationControllers.computeIfAbsent(id) {
